@@ -1,6 +1,9 @@
+import { snapshot } from '@/content/snapshot'
+
 export type ProjectStatus = 'placeholder' | 'planned' | 'in-progress' | 'completed' | 'deployed'
 
-export type ProjectCategory = 'Web' | 'Enterprise' | 'Database' | 'Academic' | 'AI & Security'
+/** Free text in the database; the known values below get their own card icon. */
+export type ProjectCategory = string
 
 export interface Project {
   slug: string
@@ -12,7 +15,46 @@ export interface Project {
   status: ProjectStatus
   featured: boolean
   links: { github?: string; live?: string }
+  /** Sanitised HTML rendered from Markdown at build time. */
+  descriptionHtml: string
+  problem: string
+  solution: string
+  contribution: string
+  features: string[]
+  coverUrl: string | null
+  coverAlt: string
+  gallery: { url: string; alt: string }[]
+  publishedAt: string | null
+  updatedAt: string | null
+  seoTitle: string | null
+  seoDescription: string | null
+  ogImageUrl: string | null
+  /** True when there is enough content to justify a detail page that search engines should index. */
+  hasDetail: boolean
 }
+
+type LocalProject = Pick<
+  Project,
+  'slug' | 'title' | 'category' | 'summary' | 'technologies' | 'status' | 'featured' | 'links'
+>
+
+const withDefaults = (p: LocalProject): Project => ({
+  ...p,
+  descriptionHtml: '',
+  problem: '',
+  solution: '',
+  contribution: '',
+  features: [],
+  coverUrl: null,
+  coverAlt: '',
+  gallery: [],
+  publishedAt: null,
+  updatedAt: null,
+  seoTitle: null,
+  seoDescription: null,
+  ogImageUrl: null,
+  hasDetail: false,
+})
 
 export const statusLabels: Record<ProjectStatus, string> = {
   placeholder: 'Details coming soon',
@@ -22,7 +64,7 @@ export const statusLabels: Record<ProjectStatus, string> = {
   deployed: 'Deployed',
 }
 
-export const projects: Project[] = [
+const localProjects: LocalProject[] = [
   {
     slug: 'event-management-platform',
     title: 'Event Management Platform',
@@ -85,3 +127,6 @@ export const projects: Project[] = [
     links: {},
   },
 ]
+
+/** Published projects: from Supabase when a snapshot exists, otherwise the local list above. */
+export const projects: Project[] = snapshot ? snapshot.projects : localProjects.map(withDefaults)

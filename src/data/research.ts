@@ -1,10 +1,12 @@
+import { snapshot } from '@/content/snapshot'
+
 export interface ResearchInterest {
   id: string
   title: string
   description: string
 }
 
-export const researchInterests: ResearchInterest[] = [
+const localResearchInterests: ResearchInterest[] = [
   {
     id: 'ai-cybersecurity',
     title: 'Artificial Intelligence in Cybersecurity',
@@ -41,6 +43,10 @@ export const researchInterests: ResearchInterest[] = [
     description: 'Reliability, performance and security of large-scale data platforms.',
   },
 ]
+
+export const researchInterests: ResearchInterest[] = snapshot
+  ? snapshot.researchInterests
+  : localResearchInterests
 
 /** Output types the Research page can hold. Add real entries to the relevant list when available. */
 export const researchOutputGroups = [

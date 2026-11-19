@@ -3,9 +3,10 @@ import { Card } from '@/components/ui/Card'
 import { Container } from '@/components/ui/Container'
 import { Page } from '@/components/ui/Page'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { snapshot } from '@/content/snapshot'
 import { site } from '@/data/site'
 
-const story = [
+const localStory = [
   {
     heading: 'Background',
     body: 'I am a software engineer based in Addis Ababa, Ethiopia. My career began in network and database support, moved into database administration, and now centers on web and application development at Ethiopian Electric Power.',
@@ -27,6 +28,8 @@ const story = [
     body: 'I am building toward research in the cybersecurity of critical infrastructure, including power systems, and toward engineering work that combines artificial intelligence with security.',
   },
 ]
+
+const story = snapshot?.profile.about.length ? snapshot.profile.about : localStory
 
 const glance = [
   { label: 'Role', value: site.title },

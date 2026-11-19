@@ -1,28 +1,42 @@
+import { snapshot } from '@/content/snapshot'
+
 /**
  * Central site configuration. Edit this file to update identity, links and navigation.
  * Anything set to null is hidden from the UI until you provide it.
  */
+const profile = snapshot?.profile
+
+const name = profile?.name ?? 'Amare Ushule Anja'
+
 export const site = {
-  name: 'Amare Ushule Anja',
-  initials: 'AU',
-  title: 'Software Engineer',
-  positioning: 'Full-Stack & Enterprise Application Developer',
+  name,
+  initials: name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join('')
+    .toUpperCase(),
+  title: profile?.title ?? 'Software Engineer',
+  positioning: profile?.positioning ?? 'Full-Stack & Enterprise Application Developer',
   headline:
+    profile?.headline ??
     'Building modern digital solutions, enterprise applications, and scalable web technologies.',
   intro:
+    profile?.intro ??
     'I am a software engineer based in Addis Ababa. My background spans network and database support, database administration, and web application development, and I am pursuing postgraduate research in network and security.',
   description:
     'Portfolio of Amare Ushule Anja, a software engineer in Addis Ababa building enterprise applications and scalable web technologies.',
-  location: 'Addis Ababa, Ethiopia',
+  location: profile?.location ?? 'Addis Ababa, Ethiopia',
   url: (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://amareushule.pages.dev',
-  email: 'amirushule@gmail.com',
-  github: 'https://github.com/AmareUshule',
-  linkedin: 'https://www.linkedin.com/in/mamareu/',
-  /** Path to the CV in /public, for example '/docs/Amare-Ushule-Anja-CV.pdf'. Null hides the button. */
-  cvUrl: null as string | null,
-  /** Path to a profile photo in /public/images. Null shows a monogram placeholder. */
-  photoUrl: null as string | null,
-  selectedTechnologies: [
+  email: profile?.email ?? 'amirushule@gmail.com',
+  github: profile?.github ?? 'https://github.com/AmareUshule',
+  linkedin: profile?.linkedin ?? 'https://www.linkedin.com/in/mamareu/',
+  /** Public URL of the CV (uploaded to Supabase Storage). Null hides the button. */
+  cvUrl: (profile?.cvUrl ?? null) as string | null,
+  /** Public URL of the profile photo. Null shows a monogram placeholder. */
+  photoUrl: (profile?.photoUrl ?? null) as string | null,
+  photoAlt: profile?.photoAlt ?? null,
+  selectedTechnologies: profile?.selectedTechnologies ?? [
     'React',
     'TypeScript',
     'Java',
@@ -32,7 +46,7 @@ export const site = {
     'Oracle',
     'Docker',
   ],
-} as const
+}
 
 export interface NavItem {
   label: string

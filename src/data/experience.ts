@@ -1,3 +1,5 @@
+import { snapshot } from '@/content/snapshot'
+
 export interface Experience {
   id: string
   organization: string
@@ -14,7 +16,7 @@ export interface Experience {
  * Chronological, most recent first.
  * Do not add dates, achievements or measurable results until they are verified.
  */
-export const experience: Experience[] = [
+const localExperience: Experience[] = [
   {
     id: 'eep',
     organization: 'Ethiopian Electric Power',
@@ -46,3 +48,5 @@ export const experience: Experience[] = [
     achievements: [],
   },
 ]
+
+export const experience: Experience[] = snapshot ? snapshot.experience : localExperience

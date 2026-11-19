@@ -28,3 +28,6 @@ dist-ssr
 .env.*
 !.env.example
 .wrangler
+
+# Generated at build time from Supabase (scripts/fetch-content.mjs)
+src/content/snapshot.generated.json

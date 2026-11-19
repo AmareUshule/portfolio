@@ -9,7 +9,7 @@ function ProfilePhoto() {
     return (
       <img
         src={site.photoUrl}
-        alt={`Portrait of ${site.name}`}
+        alt={site.photoAlt ?? `Portrait of ${site.name}`}
         width={480}
         height={600}
         fetchPriority="high"

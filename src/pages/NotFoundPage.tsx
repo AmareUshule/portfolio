@@ -4,8 +4,7 @@ import { Page } from '@/components/ui/Page'
 
 export default function NotFoundPage() {
   return (
-    <Page title="Page not found" path="/404">
-      <meta name="robots" content="noindex" />
+    <Page title="Page not found" path="/404" noindex>
       <Container className="flex min-h-[60vh] flex-col items-start justify-center py-24">
         <p className="font-mono text-xs tracking-widest text-accent uppercase">Error 404</p>
         <h1 className="mt-4 text-4xl font-bold md:text-6xl">Page not found</h1>

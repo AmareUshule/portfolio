@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { isInitialLoad } from '@/lib/firstLoad'
 
 /** Fades and lifts its children into view once. Skips the animation for reduced-motion users. */
 export function Reveal({
@@ -12,8 +13,10 @@ export function Reveal({
   className?: string
 }) {
   const reduce = useReducedMotion()
+  // Captured once so the element type never changes after mount (no remount, no flicker).
+  const [skip] = useState(isInitialLoad)
 
-  if (reduce) return <div className={className}>{children}</div>
+  if (reduce || skip) return <div className={className}>{children}</div>
 
   return (
     <motion.div

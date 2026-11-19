@@ -1,11 +1,16 @@
+import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Footer } from '@/components/layout/Footer'
 import { Navbar } from '@/components/layout/Navbar'
 import { PageTransition } from '@/components/layout/PageTransition'
 import { ScrollManager } from '@/components/layout/ScrollManager'
+import { endInitialLoad } from '@/lib/firstLoad'
 
 export function Layout() {
   const { pathname } = useLocation()
+  // The first navigation ends the "initial load" window, before the new page renders its animations.
+  const [firstPath] = useState(pathname)
+  if (firstPath !== pathname) endInitialLoad()
 
   return (
     <div className="flex min-h-screen flex-col">

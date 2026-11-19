@@ -1,8 +1,10 @@
+import { snapshot } from '@/content/snapshot'
 import {
   Cloud,
   Database,
   FlaskConical,
   Globe,
+  Layers,
   LayoutDashboard,
   Network,
   Server,
@@ -27,9 +29,23 @@ export interface SkillCategory {
   skills: Skill[]
 }
 
+/** Icon names the database may use (Lucide, kebab-case). Unknown names fall back to Layers. */
+const icons: Record<string, LucideIcon> = {
+  cloud: Cloud,
+  database: Database,
+  'flask-conical': FlaskConical,
+  globe: Globe,
+  layers: Layers,
+  'layout-dashboard': LayoutDashboard,
+  network: Network,
+  server: Server,
+  'shield-check': ShieldCheck,
+  smartphone: Smartphone,
+}
+
 const list = (...names: string[]): Skill[] => names.map((name) => ({ name }))
 
-export const skillCategories: SkillCategory[] = [
+const localSkillCategories: SkillCategory[] = [
   {
     id: 'frontend',
     label: 'Frontend',
@@ -125,3 +141,7 @@ export const skillCategories: SkillCategory[] = [
     skills: list('Distributed Computing', 'Network and Security Research'),
   },
 ]
+
+export const skillCategories: SkillCategory[] = snapshot
+  ? snapshot.skillCategories.map((c) => ({ ...c, icon: icons[c.icon] ?? Layers }))
+  : localSkillCategories

@@ -1,3 +1,5 @@
+import { snapshot } from '@/content/snapshot'
+
 export interface Degree {
   id: string
   degree: string
@@ -7,7 +9,7 @@ export interface Degree {
   status: 'In progress' | 'Completed'
 }
 
-export const degrees: Degree[] = [
+const localDegrees: Degree[] = [
   {
     id: 'msc',
     degree: 'MSc in Computer Science',
@@ -25,6 +27,8 @@ export const degrees: Degree[] = [
     status: 'Completed',
   },
 ]
+
+export const degrees: Degree[] = snapshot ? snapshot.degrees : localDegrees
 
 /** Placeholder groups. Replace the body with real entries once credentials are confirmed. */
 export const credentialGroups = [

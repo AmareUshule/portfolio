@@ -10,9 +10,10 @@ import {
 import { Badge } from '@/components/ui/Badge'
 import { GithubIcon } from '@/components/ui/BrandIcons'
 import { Card } from '@/components/ui/Card'
-import { statusLabels, type Project, type ProjectCategory } from '@/data/projects'
+import { Link } from 'react-router-dom'
+import { statusLabels, type Project } from '@/data/projects'
 
-const categoryIcons: Record<ProjectCategory, LucideIcon> = {
+const categoryIcons: Record<string, LucideIcon> = {
   Web: Globe,
   Enterprise: Briefcase,
   Database: Database,
@@ -21,19 +22,32 @@ const categoryIcons: Record<ProjectCategory, LucideIcon> = {
 }
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { title, category, summary, technologies, status, links } = project
-  const Icon = categoryIcons[category]
+  const { slug, title, category, summary, technologies, status, links, coverUrl, hasDetail } =
+    project
+  const Icon = categoryIcons[category] ?? Globe
   const hasLinks = Boolean(links.github || links.live)
 
   return (
-    <Card interactive={hasLinks} className="flex h-full flex-col p-0">
-      {/* Thumbnail placeholder until screenshots or mockups are supplied */}
-      <div
-        aria-hidden="true"
-        className="hero-grid flex aspect-[16/10] items-center justify-center rounded-t-card border-b border-border bg-surface-2"
-      >
-        <Icon className="size-10 text-accent/70" />
-      </div>
+    <Card interactive={hasLinks || hasDetail} className="relative flex h-full flex-col p-0">
+      {coverUrl ? (
+        <img
+          src={coverUrl}
+          alt=""
+          width={800}
+          height={500}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[16/10] w-full rounded-t-card border-b border-border object-cover"
+        />
+      ) : (
+        /* Thumbnail placeholder until screenshots or mockups are supplied */
+        <div
+          aria-hidden="true"
+          className="hero-grid flex aspect-[16/10] items-center justify-center rounded-t-card border-b border-border bg-surface-2"
+        >
+          <Icon className="size-10 text-accent/70" />
+        </div>
+      )}
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -43,7 +57,19 @@ export function ProjectCard({ project }: { project: Project }) {
           </Badge>
         </div>
 
-        <h3 className="mt-5 text-xl font-semibold">{title}</h3>
+        <h3 className="mt-5 text-xl font-semibold">
+          {hasDetail ? (
+            // The pseudo-element stretches the link over the whole card; the source/demo links sit above it.
+            <Link
+              to={`/projects/${slug}`}
+              className="after:absolute after:inset-0 after:rounded-card"
+            >
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
+        </h3>
         <p className="mt-3 text-muted">{summary}</p>
 
         {technologies.length > 0 && (
@@ -57,7 +83,7 @@ export function ProjectCard({ project }: { project: Project }) {
         )}
 
         {hasLinks && (
-          <div className="mt-auto flex gap-4 pt-6 text-sm font-medium">
+          <div className="relative z-10 mt-auto flex gap-4 pt-6 text-sm font-medium">
             {links.github && (
               <a
                 href={links.github}
