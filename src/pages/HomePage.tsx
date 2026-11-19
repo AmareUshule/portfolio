@@ -1,14 +1,34 @@
+import { Page } from '@/components/ui/Page'
+import { site } from '@/data/site'
+import { CtaBand } from '@/sections/CtaBand'
+import { ExperienceSnapshot } from '@/sections/ExperienceSnapshot'
+import { FeaturedProjects } from '@/sections/FeaturedProjects'
+import { Hero } from '@/sections/Hero'
+import { ResearchFocus } from '@/sections/ResearchFocus'
+import { WhatIDo } from '@/sections/WhatIDo'
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.title,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Addis Ababa', addressCountry: 'ET' },
+  worksFor: { '@type': 'Organization', name: 'Ethiopian Electric Power' },
+  sameAs: [site.github, site.linkedin],
+}
+
 export default function HomePage() {
   return (
-    <main
-      id="main"
-      className="mx-auto flex min-h-screen max-w-[1200px] flex-col justify-center px-4 md:px-6"
-    >
-      <p className="font-mono text-xs tracking-widest text-accent uppercase">
-        Phase 3 · Setup check
-      </p>
-      <h1 className="mt-4 text-4xl font-bold md:text-6xl">Amare Ushule Anja</h1>
-      <p className="mt-4 text-lg text-muted">Software Engineer</p>
-    </main>
+    <Page path="/">
+      <script type="application/ld+json">{JSON.stringify(personSchema)}</script>
+      <Hero />
+      <WhatIDo />
+      <FeaturedProjects />
+      <ExperienceSnapshot />
+      <ResearchFocus />
+      <CtaBand />
+    </Page>
   )
 }
