@@ -48,6 +48,25 @@ public/                Static assets: robots.txt, images, CV PDF
    plus `404.html`, `sitemap.xml` and `robots.txt`. Project and article pages exist only for published content.
 4. Markdown is converted to HTML at build time with raw HTML disabled.
 
+## Contact form
+
+`src/components/ContactForm.tsx` posts to `functions/api/contact.ts`, a Cloudflare Pages Function. The function checks
+the request origin, validates the fields (same rules as the browser, in `src/lib/contactValidation.ts`), drops
+honeypot submissions, verifies the Cloudflare Turnstile token, then emails you through Resend. Nothing the visitor
+types is ever treated as HTML, and line breaks are stripped from the subject to prevent header injection.
+
+Cloudflare Pages settings (Settings > Environment variables):
+
+| Name                      | Type      | Value                                             |
+| ------------------------- | --------- | ------------------------------------------------- |
+| `VITE_TURNSTILE_SITE_KEY` | plain     | Turnstile site key (public, needed at build time) |
+| `TURNSTILE_SECRET_KEY`    | encrypted | Turnstile secret key                              |
+| `RESEND_API_KEY`          | encrypted | Resend API key                                    |
+| `CONTACT_TO_EMAIL`        | encrypted | Inbox that receives messages                      |
+
+Test it locally with `npm run build` then `npx wrangler pages dev dist` (put the three secrets in `.dev.vars`).
+Run `npm run test:contact` for the handler tests (Node 22.18 or newer).
+
 Only the public anon key is ever used. The fetch script refuses a service-role key.
 
 Full documentation is added in Phase 9.

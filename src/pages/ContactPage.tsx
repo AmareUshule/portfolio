@@ -1,4 +1,5 @@
 import { Mail, MapPin } from 'lucide-react'
+import { ContactForm } from '@/components/ContactForm'
 import { GithubIcon, LinkedinIcon } from '@/components/ui/BrandIcons'
 import { Card } from '@/components/ui/Card'
 import { Container } from '@/components/ui/Container'
@@ -34,7 +35,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Let’s talk"
-        description="The quickest way to reach me is by email or LinkedIn."
+        description="Send me a message with the form below, or reach me by email or LinkedIn."
       />
       <Container className="py-16 md:py-24">
         <ul className="grid gap-4 md:grid-cols-3">
@@ -56,6 +57,15 @@ export default function ContactPage() {
             </li>
           ))}
         </ul>
+
+        <section aria-labelledby="contact-form-title" className="mt-16 max-w-2xl">
+          <h2 id="contact-form-title" className="text-2xl font-semibold">
+            Send a message
+          </h2>
+          <div className="mt-6">
+            <ContactForm />
+          </div>
+        </section>
 
         <p className="mt-10 inline-flex items-center gap-2 text-muted">
           <MapPin className="size-4 text-accent" aria-hidden="true" />
