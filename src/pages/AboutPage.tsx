@@ -29,7 +29,8 @@ body: 'I am building my career as a Full-Stack Software Engineer and Cybersecuri
 },
 ]
 
-const story = snapshot?.profile.about.length ? snapshot.profile.about : localStory
+//const story = snapshot?.profile.about.length ? snapshot.profile.about : localStory
+const story = localStory
 
 const glance = [
   { label: 'Role', value: site.title },
