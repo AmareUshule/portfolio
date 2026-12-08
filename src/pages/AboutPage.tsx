@@ -24,9 +24,9 @@ const localStory = [
     body: 'I prefer simple, maintainable solutions over clever ones, and I treat security and reliability as design decisions from the start rather than afterthoughts.',
   },
   {
-    heading: 'Where I am heading',
-    body: 'I am building toward research in the cybersecurity of critical infrastructure, including power systems, and toward engineering work that combines artificial intelligence with security.',
-  },
+heading: 'Where I am heading',
+body: 'I am building my career as a Full-Stack Software Engineer and Cybersecurity Engineer, focused on designing and developing secure, scalable, and intelligent software solutions. My interests include enterprise application development, artificial intelligence, information security, and protecting critical infrastructure, particularly power and energy systems.'
+},
 ]
 
 const story = snapshot?.profile.about.length ? snapshot.profile.about : localStory
