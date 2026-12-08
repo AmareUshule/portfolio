@@ -27,8 +27,6 @@ heading: 'Where I am heading',
 body: 'I am building my career as a Full-Stack Software Engineer and Cybersecurity Engineer, focused on designing and developing secure, scalable, and intelligent software solutions. My interests include enterprise application development, artificial intelligence, information security, and protecting critical infrastructure, particularly power and energy systems.'
 },
 ]
-
-//const story = snapshot?.profile.about.length ? snapshot.profile.about : localStory
 const story = localStory
 
 const glance = [
