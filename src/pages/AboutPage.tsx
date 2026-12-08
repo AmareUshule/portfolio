@@ -3,7 +3,6 @@ import { Card } from '@/components/ui/Card'
 import { Container } from '@/components/ui/Container'
 import { Page } from '@/components/ui/Page'
 import { PageHeader } from '@/components/ui/PageHeader'
-import { snapshot } from '@/content/snapshot'
 import { site } from '@/data/site'
 
 const localStory = [
