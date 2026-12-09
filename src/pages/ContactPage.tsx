@@ -6,19 +6,21 @@ import { Container } from '@/components/ui/Container'
 import { Page } from '@/components/ui/Page'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { site } from '@/data/site'
+// add above `const channels`
+const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
 const channels = [
   { label: 'Email', value: site.email, href: `mailto:${site.email}`, Icon: Mail, external: false },
   {
     label: 'LinkedIn',
-    value: 'linkedin.com/in/mamareu',
+    value: shortUrl(site.linkedin),
     href: site.linkedin,
     Icon: LinkedinIcon,
     external: true,
   },
   {
     label: 'GitHub',
-    value: 'github.com/AmareUshule',
+    value: shortUrl(site.github),
     href: site.github,
     Icon: GithubIcon,
     external: true,
