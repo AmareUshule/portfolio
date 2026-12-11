@@ -40,12 +40,12 @@ export const site = {
   selectedTechnologies: profile?.selectedTechnologies ?? [
     'React',
     'TypeScript',
+    'Angular',
     'Java',
     'Spring Boot',
-    'ASP.NET Core',
-    'PostgreSQL',
+    'Flutter',
     'Oracle',
-    'Docker',
+    'Asp.Net Core',
   ],
 }
 

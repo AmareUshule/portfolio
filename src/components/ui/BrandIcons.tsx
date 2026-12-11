@@ -18,3 +18,17 @@ export function LinkedinIcon(props: IconProps) {
     </svg>
   )
 }
+
+export function TikTokIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.272V2h-3.568v13.67a2.896 2.896 0 0 1-2.9 2.798 2.9 2.9 0 1 1 0-5.8c.298 0 .585.036.86.108V9.14a6.5 6.5 0 1 0 5.608 6.44V8.61a8.3 8.3 0 0 0 4.85 1.56V6.62a4.8 4.8 0 0 1-1.08.066Z" />
+    </svg>
+  )
+}
+

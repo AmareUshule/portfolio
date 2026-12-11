@@ -1,5 +1,5 @@
 import { Mail } from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from '@/components/ui/BrandIcons'
+import { GithubIcon, LinkedinIcon, TikTokIcon  } from '@/components/ui/BrandIcons'
 import { site } from '@/data/site'
 import { cn } from '@/lib/cn'
 
@@ -7,6 +7,7 @@ const links = [
   { label: 'GitHub', href: site.github, Icon: GithubIcon, external: true },
   { label: 'LinkedIn', href: site.linkedin, Icon: LinkedinIcon, external: true },
   { label: 'Email', href: `mailto:${site.email}`, Icon: Mail, external: false },
+  { label: 'TikTok', href: site.tiktok, Icon: TikTokIcon, external: true },
 ]
 
 export function SocialLinks({ className }: { className?: string }) {
