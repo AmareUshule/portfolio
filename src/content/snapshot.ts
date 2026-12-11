@@ -31,6 +31,7 @@ export interface Snapshot {
     email: string | null
     github: string | null
     linkedin: string | null
+    tiktok: string | null
     photoUrl: string | null
     photoAlt: string | null
     cvUrl: string | null

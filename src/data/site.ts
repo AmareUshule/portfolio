@@ -31,6 +31,7 @@ export const site = {
   email: profile?.email ?? 'amirushule@gmail.com',
   github: profile?.github ?? 'https://github.com/AmareUshule',
   linkedin: profile?.linkedin ?? 'https://www.linkedin.com/in/mamareu/',
+  tiktok: profile?.tiktok ?? 'https://www.tiktok.com/@mamare_tech',
   /** Public URL of the CV (uploaded to Supabase Storage). Null hides the button. */
   cvUrl: (profile?.cvUrl ?? null) as string | null,
   /** Public URL of the profile photo. Null shows a monogram placeholder. */
